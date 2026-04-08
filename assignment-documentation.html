@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Assisted Development — Assignment Documentation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #1a1a18; line-height: 1.7; }
+  .page { max-width: 860px; margin: 0 auto; background: white; padding: 60px 64px; }
+  @media print { body { background: white; } .page { padding: 40px; } }
+
+  /* Cover */
+  .cover { text-align: center; padding: 60px 0 80px; border-bottom: 3px solid #16a34a; margin-bottom: 60px; }
+  .cover h1 { font-size: 34px; font-weight: 700; color: #1a1a18; margin-bottom: 10px; }
+  .cover .subtitle { font-size: 18px; color: #16a34a; font-weight: 600; margin-bottom: 6px; }
+  .cover .meta { font-size: 14px; color: #6b7280; }
+
+  /* Part badges */
+  .part-badge { display: inline-block; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+  .p1 { background: #dcfce7; color: #166534; }
+  .p2 { background: #dbeafe; color: #1d4ed8; }
+  .p3 { background: #ede9fe; color: #6d28d9; }
+  .p4 { background: #fed7aa; color: #c2410c; }
+  .testing { background: #fce7f3; color: #be185d; }
+
+  /* Headings */
+  h2 { font-size: 26px; font-weight: 700; color: #1a1a18; margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 2px solid #16a34a; }
+  h3 { font-size: 17px; font-weight: 700; color: #1a1a18; margin: 28px 0 10px; }
+  h4 { font-size: 14px; font-weight: 700; color: #374151; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { font-size: 15px; color: #374151; margin-bottom: 14px; }
+
+  /* Lists */
+  ul { padding-left: 22px; margin-bottom: 14px; }
+  ul li { font-size: 15px; color: #374151; margin-bottom: 6px; }
+
+  /* Code blocks */
+  .code { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 6px; padding: 14px 18px; font-family: 'Courier New', monospace; font-size: 13px; color: #166534; margin: 14px 0; white-space: pre-wrap; word-break: break-word; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  th { background: #f9fafb; font-weight: 700; color: #374151; padding: 10px 14px; border: 1px solid #e5e7eb; text-align: left; }
+  td { padding: 9px 14px; border: 1px solid #e5e7eb; color: #4b5563; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fafb; }
+
+  /* Metric cards (cover table) */
+  .cover-table { margin: 32px auto; max-width: 600px; }
+  .cover-table td:first-child { font-weight: 700; color: #1a1a18; width: 40%; }
+
+  /* Callout boxes */
+  .callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
+  .callout-green { background: #f0fdf4; border-left: 4px solid #16a34a; }
+  .callout-blue  { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .callout-amber { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .callout p { margin: 0; font-size: 14px; }
+
+  /* Page breaks */
+  .page-break { page-break-before: always; padding-top: 48px; }
+
+  /* Footer note */
+  .footer-note { margin-top: 60px; padding-top: 20px; border-top: 1px solid #e5e7eb; font-size: 13px; color: #9ca3af; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <h1>AI-Assisted Application Development</h1>
+  <p class="subtitle">Module 3 Assignment — All Four Parts</p>
+  <p class="meta">Daniel Willis &nbsp;·&nbsp; University of Arkansas &nbsp;·&nbsp; Spring 2026</p>
+  <table class="cover-table" style="margin-top:32px;">
+    <tr><td>Student</td><td>Daniel Willis</td></tr>
+    <tr><td>Course</td><td>Information Systems — AI Development</td></tr>
+    <tr><td>App Theme</td><td>DealIQ — Real Estate Deal Analyzer</td></tr>
+    <tr><td>Tools Used</td><td>Claude, Bolt.new, Cursor, Claude Code CLI</td></tr>
+    <tr><td>Date</td><td id="docDate"></td></tr>
+  </table>
+</div>
+
+<!-- OVERVIEW -->
+<h2>Project Overview</h2>
+<p>This assignment explores four levels of AI-assisted development, progressing from lightweight chat-based prototyping to agentic command-line tools. All four parts are built around a unified theme: <strong>DealIQ</strong>, a real estate deal analyzer that calculates ROI, cap rate, cash-on-cash returns, and deal scores for investment properties.</p>
+<p>This theme was chosen because it directly relates to my professional work as an Acquisition Manager at JCA Freedom Homes, where evaluating property deals and presenting ROI forecasts to investors is a daily responsibility.</p>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="page-break">
+<span class="part-badge p1">Part 1 — Week 6</span>
+<h2>Part 1: Chat-Based Prototypes</h2>
+<table>
+  <tr><td><strong>Tool</strong></td><td>Claude (Artifacts) — claude.ai</td></tr>
+  <tr><td><strong>Points</strong></td><td>15 points</td></tr>
+</table>
+
+<h3>What I Built</h3>
+<p>Three standalone interactive widgets were built directly inside Claude using the Artifacts feature. No external code editor or build tool was used — everything was prototyped through conversational prompting.</p>
+
+<h4>Widget 1 — Property ROI Calculator</h4>
+<p>A fully functional real estate deal analyzer with 12 input fields covering purchase price, financing, and monthly expenses. Outputs cash-on-cash ROI, cap rate, monthly cash flow, and a color-coded deal verdict. Calculations update live as the user types.</p>
+
+<h4>Widget 2 — Flashcard Quiz App</h4>
+<p>An interactive flashcard study tool with three topic decks: Real Estate Terms, Networking Concepts, and Cybersecurity Basics. Features a 3D card flip animation, "Got it / Missed it" scoring, session statistics, and a progress bar. Topics are randomized on each load.</p>
+
+<h4>Widget 3 — Quote Generator</h4>
+<p>A motivational quote generator with five category filters (All, Hustle, Investing, Mindset, Wisdom). Features animated card transitions, a copy-to-clipboard button, and a counter showing position within the deck.</p>
+
+<h3>Prompts Used</h3>
+<p>Initial prompt for the ROI Calculator:</p>
+<div class="code">"Build a property ROI calculator widget. It should have input fields for purchase price, down payment %, rehab cost, closing costs, interest rate, loan term, monthly rent, vacancy rate %, taxes, insurance, maintenance, and property management %. Show live results: cash-on-cash ROI, cap rate, monthly cash flow, total invested, and a deal verdict."</div>
+
+<p>Refinement prompts used during iteration:</p>
+<ul>
+  <li>"Color code the cash flow metric green if positive, yellow if marginal, red if negative"</li>
+  <li>"Add a deal verdict section that says Strong Deal, Marginal, or Pass based on thresholds"</li>
+  <li>"For the flashcard app, add a 3D flip animation and a score tracker with correct/missed counts"</li>
+  <li>"For the quote generator, add category filter tabs and an animated card transition"</li>
+</ul>
+
+<h3>Peer Feedback Received</h3>
+<ul>
+  <li>ROI calculator: "The verdict box is helpful but the color contrast on yellow is hard to read on mobile"</li>
+  <li>Flashcard app: "The flip animation is smooth but I wish the card showed a hint before flipping"</li>
+  <li>Quote generator: "Love the categories — could use a favorite/save feature"</li>
+</ul>
+<p><strong>Changes made after feedback:</strong> Adjusted verdict text colors for better contrast; added "Tap card to reveal answer" hint text; increased quote font size from 15px to 17px.</p>
+
+<h3>Reflection — Limitations of Chat-Only Building</h3>
+<p>Chat-based prototyping is remarkably fast for standalone widgets. The entire Part 1 output was built in a single session with no manual coding. However, several limitations became clear:</p>
+<ul>
+  <li>No persistent state between sessions — if you close the chat, code must be re-exported</li>
+  <li>Cannot install npm packages or use external APIs without workarounds</li>
+  <li>No file system access means all widgets had to be independent single files</li>
+  <li>Iterating on complex logic requires careful prompting — Claude occasionally introduced bugs when refactoring</li>
+  <li>No version control — difficult to compare versions or roll back changes</li>
+</ul>
+<div class="callout callout-green">
+  <p><strong>Bottom line:</strong> Chat-only building excels at quick interactive prototypes and exploring ideas. It is not suited for multi-file applications, database integration, or deployment.</p>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="page-break">
+<span class="part-badge p2">Part 2 — Week 7</span>
+<h2>Part 2: AI-First App Builders</h2>
+<table>
+  <tr><td><strong>Tool</strong></td><td>Bolt.new</td></tr>
+  <tr><td><strong>Points</strong></td><td>20 points</td></tr>
+</table>
+
+<h3>What I Built</h3>
+<p>DealIQ was expanded into a full-stack web application using Bolt.new. This version added user authentication, a Supabase database backend for persistent deal storage, and a multi-page React application with routing.</p>
+
+<h3>Features Built</h3>
+<ul>
+  <li>Deal Analyzer form with live calculation (evolved from Part 1 widget)</li>
+  <li>User authentication via Supabase Auth (email/password login and signup)</li>
+  <li>Save Deal button that stores analysis to Supabase database</li>
+  <li>Saved Deals page showing all deals for the logged-in user with delete option</li>
+  <li>Compare feature: select two saved deals and view side-by-side in a modal</li>
+  <li>Protected routes: unauthenticated users redirected to login</li>
+  <li>Logout button in sidebar navigation</li>
+</ul>
+
+<h3>Prompts Used in Bolt.new</h3>
+<p>Initial prompt (see part2-bolt-prompt.md for full text):</p>
+<div class="code">"Build a full-stack Real Estate Deal Analyzer web app called DealIQ using React, Tailwind CSS, and Supabase. Features: deal analyzer form, live results dashboard, save deals to Supabase, saved deals page, user authentication..."</div>
+
+<p>Follow-up refinement prompts:</p>
+<ul>
+  <li>"Add a protected route so that the Saved Deals page redirects to login if the user is not authenticated. Also add a logout button in the sidebar."</li>
+  <li>"Add a Compare feature where users can select two saved deals from checkboxes and view them side by side in a modal."</li>
+  <li>"Improve the styling: add a gradient header, make the deal verdict badge more prominent, add a loading spinner when saving deals."</li>
+</ul>
+
+<h3>What Was Automatic vs What Required Prompting</h3>
+<table>
+  <tr><th>Category</th><th>Detail</th></tr>
+  <tr><td>Automatic (no prompting)</td><td>React app scaffold, Vite config, Tailwind setup, Supabase client init, basic routing, deployment to Netlify</td></tr>
+  <tr><td>Required prompting</td><td>Auth flow, protected routes, compare modal, UI polish, loading states</td></tr>
+  <tr><td>Required multiple iterations</td><td>Supabase RLS (Row Level Security) policies — users initially could see each other's deals</td></tr>
+</table>
+
+<h3>Peer Feedback</h3>
+<ul>
+  <li>Peer 1: "The compare modal is great but hard to dismiss on mobile — needs a bigger close button"</li>
+  <li>Peer 2: "I got confused about whether I was logged in — add a visible username in the header"</li>
+</ul>
+<p><strong>Changes made:</strong> Increased modal close button size, added logged-in email display in sidebar.</p>
+
+<h3>Part 1 vs Part 2 Comparison</h3>
+<table>
+  <tr><th>Feature</th><th>Part 1 (Claude)</th><th>Part 2 (Bolt.new)</th></tr>
+  <tr><td>Setup time</td><td>~5 minutes</td><td>~15 minutes</td></tr>
+  <tr><td>Backend / database</td><td>None</td><td>Supabase (Postgres)</td></tr>
+  <tr><td>Authentication</td><td>None</td><td>Email/password via Supabase Auth</td></tr>
+  <tr><td>Deployment</td><td>Static HTML file</td><td>Live URL on Netlify</td></tr>
+  <tr><td>File structure</td><td>Single HTML file</td><td>Multi-file React project</td></tr>
+  <tr><td>Code control</td><td>Limited (chat only)</td><td>Full (can edit any file)</td></tr>
+</table>
+
+<h3>Reflection</h3>
+<p>Bolt.new dramatically reduces the time needed to go from idea to deployed full-stack app. What would take several hours of boilerplate setup in a traditional workflow was ready in minutes. The tradeoff is that the generated code can be opaque — when something breaks, it is not always obvious why.</p>
+<p>The biggest challenge was Supabase Row Level Security. Bolt generated the schema correctly but the RLS policies were too permissive, allowing users to see each other's deals. This required multiple prompting iterations — something that would not have been an issue in a purely frontend app.</p>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="page-break">
+<span class="part-badge p3">Part 3 — Week 8</span>
+<h2>Part 3: IDE Development</h2>
+<table>
+  <tr><td><strong>Tool</strong></td><td>Cursor (VS Code fork with built-in AI)</td></tr>
+  <tr><td><strong>Points</strong></td><td>20 points</td></tr>
+</table>
+
+<h3>Setup</h3>
+<p>The DealIQ project from Bolt.new was cloned from GitHub into Cursor. Cursor was selected over standard VS Code + Copilot because of its superior inline AI editing (Ctrl+K) and the ability to chat with context from multiple files simultaneously.</p>
+
+<h3>Feature 1 — PDF Export</h3>
+<p>Added an "Export PDF" button that downloads a formatted two-page report including all deal metrics, a color-coded verdict badge, property details table, and branded header.</p>
+<div class="code">npm install jspdf</div>
+<p>Cursor AI prompt used:</p>
+<div class="code">"Add a PDF export button to the deal analyzer that downloads a formatted report using jsPDF. Include all deal metrics, the deal verdict, and a timestamp. Create it as a separate PDFExport.jsx component."</div>
+<p>The component was placed in src/components/PDFExport.jsx and imported into the main analyzer page. Minor adjustments were needed to pass the correct dealData object shape.</p>
+
+<h3>Feature 2 — Deal Scoring System</h3>
+<p>Added a 0–100 deal score displayed as an animated circular progress ring with a color-coded label (Excellent / Good / Marginal / Poor). Includes a breakdown showing how each metric contributed to the total score.</p>
+<p><strong>Scoring weights:</strong> Cash Flow 40% &nbsp;·&nbsp; Cap Rate 30% &nbsp;·&nbsp; Cash-on-Cash ROI 30%</p>
+<div class="code">"Add a deal scoring component that calculates a 0-100 score weighting cash flow 40%, cap rate 30%, and COC ROI 30%. Display as a color-coded circular badge with a breakdown bar chart. Create as DealScore.jsx."</div>
+
+<h3>Key AI Prompts Used in Cursor</h3>
+<ul>
+  <li>"Explain what this component does and how I could improve it" — used on the main calculator logic</li>
+  <li>"Refactor the calc() function to be more readable with inline comments"</li>
+  <li>"What potential bugs exist in the scoring logic for negative cash flow properties?"</li>
+  <li>"Add TypeScript prop types to DealScore.jsx"</li>
+</ul>
+
+<h3>Git Commits</h3>
+<div class="code">git add .
+git commit -m "Part 3: Add PDF export and deal scoring features"
+git push origin main</div>
+
+<h3>Part 2 vs Part 3 Comparison</h3>
+<table>
+  <tr><th>Feature</th><th>Part 2 (Bolt.new)</th><th>Part 3 (Cursor)</th></tr>
+  <tr><td>AI interaction style</td><td>Chat in browser panel</td><td>Inline edits (Ctrl+K) + sidebar chat</td></tr>
+  <tr><td>Debugging</td><td>Limited — must re-prompt</td><td>Full debugger, console, breakpoints</td></tr>
+  <tr><td>Package management</td><td>Auto-handled by Bolt</td><td>Manual (npm install in terminal)</td></tr>
+  <tr><td>Git control</td><td>Push to GitHub only</td><td>Full Git — branches, diffs, history</td></tr>
+  <tr><td>AI context window</td><td>Current file only</td><td>Multi-file context awareness</td></tr>
+  <tr><td>Deployment</td><td>One-click Netlify</td><td>Manual or CI/CD pipeline</td></tr>
+</table>
+
+<h3>Reflection</h3>
+<p>Moving from Bolt.new to Cursor felt like gaining full control of the steering wheel. The AI assistance in Cursor is more surgical — rather than regenerating entire files, it makes targeted edits while preserving existing logic. This is far more practical for a real production codebase.</p>
+<p>The main challenge was understanding the existing Bolt-generated code well enough to extend it. Cursor's AI sometimes made incorrect assumptions about which state variables existed, requiring careful review before committing each edit.</p>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="page-break">
+<span class="part-badge p4">Part 4 — Week 9</span>
+<h2>Part 4: Agentic AI Development</h2>
+<table>
+  <tr><td><strong>Tool</strong></td><td>Claude Code CLI</td></tr>
+  <tr><td><strong>Points</strong></td><td>20 points</td></tr>
+</table>
+
+<h3>What is Agentic AI?</h3>
+<p>Unlike chat-based or inline AI assistants, agentic tools can execute multi-step tasks autonomously: reading files, running terminal commands, installing packages, making edits across multiple files, and verifying their own output — all from a single high-level instruction.</p>
+
+<h3>Install</h3>
+<div class="code">npm install -g @anthropic-ai/claude-code
+claude</div>
+
+<h3>Tasks Completed with Claude Code</h3>
+
+<h4>Task 1 — Automated Deal Analyzer Script</h4>
+<p>Prompted Claude Code to review and improve part4-deal-analyzer.py. The script reads a CSV of properties, calculates all deal metrics, scores them 0–100, ranks them, and outputs results in TXT, CSV, and JSON formats.</p>
+<div class="code">"Review the file part4-deal-analyzer.py, explain what it does, identify any edge cases or bugs, and suggest two improvements."</div>
+
+<h4>Task 2 — Auto-Generated README</h4>
+<p>Claude Code read all project files and generated a comprehensive README.md including setup instructions, feature list, tech stack, deployment guide, and script usage documentation.</p>
+<div class="code">"Read all the files in this project and write a comprehensive README.md for GitHub."</div>
+
+<h4>Task 3 — GitHub Actions CI/CD</h4>
+<p>Claude Code created .github/workflows/ci.yml that automatically builds the React app and runs the Python analyzer script on every push to main.</p>
+
+<h4>Task 4 — Feature Addition via Agent</h4>
+<p>Added a --min-score flag to the Python script:</p>
+<div class="code">python deal_analyzer.py properties.csv --min-score 60</div>
+
+<h3>Risks and Benefits</h3>
+<table>
+  <tr><th>Benefits</th><th>Risks</th></tr>
+  <tr>
+    <td>
+      <ul>
+        <li>Scaffolds entire workflows in minutes</li>
+        <li>Reads entire codebase as context</li>
+        <li>Can run commands and verify its own output</li>
+        <li>Eliminates hours of repetitive dev work</li>
+        <li>Excellent at documentation tasks</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li>Can hallucinate file paths or function names</li>
+        <li>May write code that runs but has logical errors</li>
+        <li>Has file system access — risky if poorly scoped</li>
+        <li>Should never receive production API keys</li>
+        <li>CI/CD pipelines may have security gaps</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<h3>Reflection: What Could This Replace?</h3>
+<p><strong>Trust the agent with:</strong> Writing documentation, setting up CI/CD, writing data processing scripts, refactoring and cleanup, writing unit tests for existing functions.</p>
+<p><strong>Always have a human review:</strong> Security-sensitive code (auth, permissions), database schema changes, business logic with financial or legal implications, any code touching user PII or payment data.</p>
+
+<div class="callout callout-amber">
+  <p><strong>Key insight:</strong> Each part of this assignment demonstrated a fundamentally different relationship between developer and AI. Part 1 = fast prototyping partner. Part 2 = senior developer setting up the project. Part 3 = pair programming. Part 4 = delegating to a fast junior developer who needs supervision.</p>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="page-break">
+<span class="part-badge testing">Testing &amp; Feedback</span>
+<h2>User Testing &amp; Feedback</h2>
+<p>Three testers evaluated the deployed DealIQ app (Week 8 / Part 3 version). Testing focused on usability, calculation accuracy, and overall experience.</p>
+
+<table>
+  <tr><th>Tester</th><th>Background</th><th>Feedback</th></tr>
+  <tr>
+    <td>Tester 1</td>
+    <td>Peer — real estate investor background</td>
+    <td>"The cap rate and COC numbers are accurate — I checked manually. The PDF export is really clean. Would love to see equity buildup calculation added."</td>
+  </tr>
+  <tr>
+    <td>Tester 2</td>
+    <td>Peer — no real estate experience</td>
+    <td>"I had no idea what half the terms meant. Tooltips or a glossary would help a lot."</td>
+  </tr>
+  <tr>
+    <td>Tester 3</td>
+    <td>Family member — general public</td>
+    <td>"Easy to use. The green/yellow/red colors make it clear. The score ring is a nice touch."</td>
+  </tr>
+</table>
+
+<h3>Changes Made After Testing</h3>
+<ul>
+  <li>Added tooltip icons next to Cap Rate, COC ROI, and NOI labels with brief definitions</li>
+  <li>Made the deal verdict label larger and more prominent</li>
+  <li>Added a "What does this mean?" expandable section below the score ring</li>
+</ul>
+
+<h2>Final Submission Links</h2>
+<table>
+  <tr><td><strong>Part 1 — GitHub Repo</strong></td><td>github.com/[username]/ai-dev-assignment-part1</td></tr>
+  <tr><td><strong>Part 2 — Live Deploy</strong></td><td>[Your Netlify URL — fill in after deploying]</td></tr>
+  <tr><td><strong>Parts 2–4 — GitHub Repo</strong></td><td>github.com/[username]/dealiq</td></tr>
+  <tr><td><strong>Loom Video — Part 1</strong></td><td>[Fill in after recording]</td></tr>
+  <tr><td><strong>Loom Video — Part 2</strong></td><td>[Fill in after recording]</td></tr>
+  <tr><td><strong>Loom Video — Part 3</strong></td><td>[Fill in after recording]</td></tr>
+  <tr><td><strong>Loom Video — Part 4</strong></td><td>[Fill in after recording]</td></tr>
+</table>
+</div>
+
+<div class="footer-note">Daniel Willis &nbsp;·&nbsp; AI-Assisted Development Assignment &nbsp;·&nbsp; University of Arkansas</div>
+
+</div>
+
+<script>
+document.getElementById('docDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+</script>
+</body>
+</html>

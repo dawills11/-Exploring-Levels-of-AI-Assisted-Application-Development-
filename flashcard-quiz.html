@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Quiz App</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f9f9f7; color: #1a1a18; padding: 24px; max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #6b6b68; margin-bottom: 20px; }
+  .topic-row { display: flex; gap: 8px; margin-bottom: 16px; }
+  .topic-row select { flex: 1; padding: 8px 10px; border: 0.5px solid #ccc; border-radius: 8px; background: #fff; color: #1a1a18; font-size: 13px; }
+  .topic-row button { padding: 8px 14px; border-radius: 8px; border: 0.5px solid #ccc; background: transparent; color: #1a1a18; font-size: 13px; cursor: pointer; }
+  .topic-row button:hover { background: #f1efe8; }
+  .progress-bar { height: 4px; background: #e5e5e0; border-radius: 2px; margin-bottom: 16px; }
+  .progress-fill { height: 100%; background: #1d9e75; border-radius: 2px; transition: width 0.3s; }
+  .card-wrap { perspective: 1000px; width: 100%; height: 200px; cursor: pointer; margin-bottom: 10px; }
+  .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; border: 0.5px solid #ccc; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+  .card-front { background: #fff; }
+  .card-back { background: #f1efe8; transform: rotateY(180deg); }
+  .card-badge { font-size: 11px; color: #888780; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+  .card-text { font-size: 17px; font-weight: 500; color: #1a1a18; line-height: 1.5; }
+  .hint { font-size: 12px; color: #888780; text-align: center; margin-bottom: 12px; }
+  .btn-row { display: flex; gap: 8px; }
+  .btn { padding: 9px 18px; border-radius: 8px; border: 0.5px solid #ccc; background: transparent; color: #1a1a18; font-size: 13px; cursor: pointer; flex: 1; }
+  .btn:hover { background: #f1efe8; }
+  .btn.good { border-color: #1d9e75; color: #1d9e75; }
+  .btn.good:hover { background: #e1f5ee; }
+  .btn.bad { border-color: #a32d2d; color: #a32d2d; }
+  .btn.bad:hover { background: #fcebeb; }
+  .stats-row { display: flex; gap: 10px; margin-top: 14px; }
+  .stat-box { flex: 1; background: #f1efe8; border-radius: 8px; padding: 10px; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 500; }
+  .stat-lbl { font-size: 11px; color: #6b6b68; }
+  .done-area { text-align: center; padding: 32px 0; }
+  .done-area h2 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+  .done-area p { font-size: 13px; color: #6b6b68; margin-bottom: 16px; }
+  .btn.primary { background: #f1efe8; font-weight: 500; }
+  .fade-in { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<h1>Flashcard quiz</h1>
+<p class="subtitle">Tap a card to flip it, then rate yourself</p>
+
+<div class="topic-row">
+  <select id="topicSel" onchange="loadTopic()">
+    <option value="realestate">Real estate terms</option>
+    <option value="networking">Networking concepts</option>
+    <option value="security">Cybersecurity basics</option>
+  </select>
+  <button onclick="restart()">Restart</button>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<div id="cardArea">
+  <div class="card-wrap" id="cardWrap" onclick="flip()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-badge">Question</div>
+        <div class="card-text" id="question">—</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-badge">Answer</div>
+        <div class="card-text" id="answer">—</div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Tap card to reveal answer</p>
+  <div class="btn-row" id="btnRow" style="display:none;">
+    <button class="btn bad" onclick="rate(false)">Missed it</button>
+    <button class="btn good" onclick="rate(true)">Got it</button>
+  </div>
+</div>
+
+<div id="doneArea" class="done-area" style="display:none;">
+  <h2 id="doneMsg">—</h2>
+  <p>Round complete</p>
+  <button class="btn primary" onclick="restart()" style="max-width:180px; margin: 0 auto; display:block;">Play again</button>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-num" id="sTotal">0</div><div class="stat-lbl">Total</div></div>
+  <div class="stat-box"><div class="stat-num" id="sCorrect" style="color:#1d9e75">0</div><div class="stat-lbl">Correct</div></div>
+  <div class="stat-box"><div class="stat-num" id="sMissed" style="color:#a32d2d">0</div><div class="stat-lbl">Missed</div></div>
+  <div class="stat-box"><div class="stat-num" id="sPct">—</div><div class="stat-lbl">Score</div></div>
+</div>
+
+<script>
+const decks = {
+  realestate: [
+    {q:'What is Cap Rate?', a:'Net operating income divided by purchase price — measures property return independent of financing.'},
+    {q:'What does ARV stand for?', a:'After Repair Value — the estimated market value of a property after all renovations are complete.'},
+    {q:'What is cash-on-cash return?', a:'Annual pre-tax cash flow divided by total cash invested — measures actual cash yield on investment.'},
+    {q:'What is NOI?', a:'Net Operating Income — gross rental income minus all operating expenses, excluding mortgage payments.'},
+    {q:'What is the 1% rule?', a:'Monthly rent should be at least 1% of the total purchase price for a property to cash flow positively.'},
+    {q:'What is earnest money?', a:'A deposit made to the seller showing the buyer\'s good faith in completing the transaction.'},
+    {q:'What is a title search?', a:'A review of public records to confirm a property\'s legal ownership and find any liens or claims.'},
+  ],
+  networking: [
+    {q:'What is a subnet mask?', a:'A 32-bit number that divides an IP address into network and host portions.'},
+    {q:'What does DNS stand for?', a:'Domain Name System — translates human-readable domain names into IP addresses.'},
+    {q:'What is the OSI model?', a:'A 7-layer conceptual framework: Physical, Data Link, Network, Transport, Session, Presentation, Application.'},
+    {q:'What is a firewall?', a:'A security system that monitors and controls incoming and outgoing network traffic based on rules.'},
+    {q:'What does DHCP do?', a:'Dynamic Host Configuration Protocol — automatically assigns IP addresses to devices on a network.'},
+    {q:'What is a MAC address?', a:'A unique hardware identifier assigned to each network interface card for communication on a network.'},
+  ],
+  security: [
+    {q:'What is a brute force attack?', a:'Systematically trying all possible combinations of passwords or keys until the correct one is found.'},
+    {q:'What is phishing?', a:'A social engineering attack that tricks users into revealing sensitive data via fake emails or websites.'},
+    {q:'What does CIA stand for in security?', a:'Confidentiality, Integrity, and Availability — the three core principles of information security.'},
+    {q:'What is two-factor authentication?', a:'A security process requiring two separate verification methods before granting access.'},
+    {q:'What is SQL injection?', a:'An attack that inserts malicious SQL code into a query to manipulate or access a database.'},
+    {q:'What is a VPN?', a:'Virtual Private Network — encrypts internet traffic and masks IP addresses for secure communication.'},
+  ]
+};
+
+let cards = [], idx = 0, correct = 0, missed = 0, flipped = false;
+
+function loadTopic() {
+  const key = document.getElementById('topicSel').value;
+  cards = [...decks[key]].sort(() => Math.random() - 0.5);
+  idx = 0; correct = 0; missed = 0; flipped = false;
+  document.getElementById('doneArea').style.display = 'none';
+  document.getElementById('cardArea').style.display = 'block';
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('btnRow').style.display = 'none';
+  showCard(); updateStats();
+}
+
+function showCard() {
+  if (idx >= cards.length) { showDone(); return; }
+  const el = document.getElementById('cardInner').parentElement;
+  el.classList.remove('fade-in'); void el.offsetWidth; el.classList.add('fade-in');
+  document.getElementById('question').textContent = cards[idx].q;
+  document.getElementById('answer').textContent = cards[idx].a;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('btnRow').style.display = 'none';
+  flipped = false;
+  document.getElementById('prog').style.width = ((idx / cards.length) * 100).toFixed(0) + '%';
+}
+
+function flip() {
+  if (!flipped) {
+    document.getElementById('cardInner').classList.add('flipped');
+    document.getElementById('btnRow').style.display = 'flex';
+    flipped = true;
+  }
+}
+
+function rate(gotIt) {
+  if (gotIt) correct++; else missed++;
+  idx++; updateStats(); showCard();
+}
+
+function restart() { loadTopic(); }
+
+function showDone() {
+  document.getElementById('cardArea').style.display = 'none';
+  document.getElementById('doneArea').style.display = 'block';
+  document.getElementById('prog').style.width = '100%';
+  const pct = cards.length > 0 ? Math.round((correct / cards.length) * 100) : 0;
+  document.getElementById('doneMsg').textContent = pct >= 80 ? 'Great work!' : pct >= 50 ? 'Solid run!' : 'Keep practicing!';
+}
+
+function updateStats() {
+  const total = correct + missed;
+  document.getElementById('sTotal').textContent = total;
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sMissed').textContent = missed;
+  document.getElementById('sPct').textContent = total > 0 ? Math.round((correct / total) * 100) + '%' : '—';
+}
+
+loadTopic();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property ROI Calculator</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #f9f9f7; color: #1a1a18; padding: 24px; max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .subtitle { font-size: 13px; color: #6b6b68; margin-bottom: 24px; }
+  .section-title { font-size: 11px; font-weight: 500; color: #888780; text-transform: uppercase; letter-spacing: 0.05em; margin: 20px 0 10px; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .input-group { display: flex; flex-direction: column; gap: 4px; }
+  .input-group label { font-size: 12px; color: #6b6b68; }
+  .input-group input { padding: 8px 10px; border: 0.5px solid #ccc; border-radius: 8px; background: #fff; color: #1a1a18; font-size: 14px; width: 100%; }
+  .input-group input:focus { outline: none; border-color: #888; }
+  .divider { border: none; border-top: 0.5px solid #e5e5e0; margin: 20px 0; }
+  .results-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; }
+  .metrics-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .metrics-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric-card { background: #f1efe8; border-radius: 8px; padding: 14px 16px; }
+  .metric-label { font-size: 12px; color: #6b6b68; margin-bottom: 4px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: #1a1a18; }
+  .metric-value.good { color: #0f6e56; }
+  .metric-value.warn { color: #854f0b; }
+  .metric-value.bad { color: #a32d2d; }
+  .small-value { font-size: 16px !important; }
+  .verdict { margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none; }
+  @media (max-width: 480px) {
+    .calc-grid, .metrics-3, .metrics-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Property ROI Calculator</h1>
+<p class="subtitle">Real estate deal analyzer — enter your numbers below</p>
+
+<p class="section-title">Purchase details</p>
+<div class="calc-grid">
+  <div class="input-group"><label>Purchase price ($)</label><input type="number" id="purchase" value="150000" oninput="calc()"></div>
+  <div class="input-group"><label>Down payment (%)</label><input type="number" id="down" value="20" min="0" max="100" oninput="calc()"></div>
+  <div class="input-group"><label>Rehab / repairs ($)</label><input type="number" id="rehab" value="15000" oninput="calc()"></div>
+  <div class="input-group"><label>Closing costs ($)</label><input type="number" id="closing" value="3000" oninput="calc()"></div>
+</div>
+
+<p class="section-title">Financing</p>
+<div class="calc-grid">
+  <div class="input-group"><label>Interest rate (%)</label><input type="number" id="rate" value="7.5" step="0.1" oninput="calc()"></div>
+  <div class="input-group"><label>Loan term (years)</label><input type="number" id="term" value="30" oninput="calc()"></div>
+</div>
+
+<p class="section-title">Monthly income & expenses</p>
+<div class="calc-grid">
+  <div class="input-group"><label>Monthly rent ($)</label><input type="number" id="rent" value="1400" oninput="calc()"></div>
+  <div class="input-group"><label>Vacancy rate (%)</label><input type="number" id="vacancy" value="8" oninput="calc()"></div>
+  <div class="input-group"><label>Property taxes / mo ($)</label><input type="number" id="taxes" value="150" oninput="calc()"></div>
+  <div class="input-group"><label>Insurance / mo ($)</label><input type="number" id="insurance" value="80" oninput="calc()"></div>
+  <div class="input-group"><label>Maintenance / mo ($)</label><input type="number" id="maintenance" value="100" oninput="calc()"></div>
+  <div class="input-group"><label>Property mgmt (%)</label><input type="number" id="mgmt" value="10" oninput="calc()"></div>
+</div>
+
+<hr class="divider">
+<p class="results-title">Deal summary</p>
+
+<div class="metrics-3">
+  <div class="metric-card"><div class="metric-label">Cash-on-cash ROI</div><div class="metric-value" id="coc">—</div></div>
+  <div class="metric-card"><div class="metric-label">Cap rate</div><div class="metric-value" id="cap">—</div></div>
+  <div class="metric-card"><div class="metric-label">Monthly cash flow</div><div class="metric-value" id="cashflow">—</div></div>
+</div>
+<div class="metrics-2">
+  <div class="metric-card"><div class="metric-label">Total cash invested</div><div class="metric-value small-value" id="invested">—</div></div>
+  <div class="metric-card"><div class="metric-label">Monthly mortgage (P&I)</div><div class="metric-value small-value" id="mortgage">—</div></div>
+</div>
+<div class="verdict" id="verdict"></div>
+
+<script>
+function calc() {
+  const purchase = +document.getElementById('purchase').value || 0;
+  const downPct = +document.getElementById('down').value / 100;
+  const rehab = +document.getElementById('rehab').value || 0;
+  const closing = +document.getElementById('closing').value || 0;
+  const rate = +document.getElementById('rate').value / 100 / 12;
+  const term = +document.getElementById('term').value * 12;
+  const rent = +document.getElementById('rent').value || 0;
+  const vacancyPct = +document.getElementById('vacancy').value / 100;
+  const taxes = +document.getElementById('taxes').value || 0;
+  const insurance = +document.getElementById('insurance').value || 0;
+  const maintenance = +document.getElementById('maintenance').value || 0;
+  const mgmtPct = +document.getElementById('mgmt').value / 100;
+
+  const downAmt = purchase * downPct;
+  const loanAmt = purchase - downAmt;
+  const totalInvested = downAmt + rehab + closing;
+
+  let monthlyMortgage = 0;
+  if (rate > 0 && term > 0 && loanAmt > 0) {
+    monthlyMortgage = loanAmt * (rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+  }
+
+  const effectiveRent = rent * (1 - vacancyPct);
+  const mgmtFee = rent * mgmtPct;
+  const totalExpenses = monthlyMortgage + taxes + insurance + maintenance + mgmtFee;
+  const monthlyCF = effectiveRent - totalExpenses;
+  const annualCF = monthlyCF * 12;
+  const cocROI = totalInvested > 0 ? (annualCF / totalInvested) * 100 : 0;
+  const noi = (effectiveRent - taxes - insurance - maintenance - mgmtFee) * 12;
+  const capRate = purchase > 0 ? (noi / purchase) * 100 : 0;
+
+  const cfEl = document.getElementById('cashflow');
+  cfEl.textContent = '$' + monthlyCF.toFixed(0);
+  cfEl.className = 'metric-value ' + (monthlyCF >= 200 ? 'good' : monthlyCF >= 0 ? 'warn' : 'bad');
+
+  const cocEl = document.getElementById('coc');
+  cocEl.textContent = cocROI.toFixed(1) + '%';
+  cocEl.className = 'metric-value ' + (cocROI >= 8 ? 'good' : cocROI >= 4 ? 'warn' : 'bad');
+
+  const capEl = document.getElementById('cap');
+  capEl.textContent = capRate.toFixed(1) + '%';
+  capEl.className = 'metric-value ' + (capRate >= 6 ? 'good' : capRate >= 4 ? 'warn' : 'bad');
+
+  document.getElementById('invested').textContent = '$' + Math.round(totalInvested).toLocaleString();
+  document.getElementById('mortgage').textContent = '$' + Math.round(monthlyMortgage).toLocaleString();
+
+  const verdict = document.getElementById('verdict');
+  verdict.style.display = 'block';
+  if (monthlyCF >= 200 && cocROI >= 8) {
+    verdict.style.background = '#e1f5ee'; verdict.style.color = '#085041';
+    verdict.textContent = 'Strong deal — positive cash flow with solid returns. Worth pursuing.';
+  } else if (monthlyCF >= 0 && cocROI >= 4) {
+    verdict.style.background = '#faeeda'; verdict.style.color = '#633806';
+    verdict.textContent = 'Marginal deal — breaking even or slightly positive. Negotiate price or terms.';
+  } else {
+    verdict.style.background = '#fcebeb'; verdict.style.color = '#501313';
+    verdict.textContent = 'Deal breaker — negative cash flow or poor returns. Pass or renegotiate significantly.';
+  }
+}
+calc();
+</script>
+</body>
+</html>
